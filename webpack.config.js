@@ -24,6 +24,8 @@ module.exports = {
             patterns: [
                 { from: 'public/fondoLogin.jpg', to: 'fondoLogin.jpg' },
                 //{ from: 'public/assets', to: 'assets' }
+                {from: 'public/Error.png', to: 'Error.png' },
+                {from: 'public/acierto.png', to: 'acierto.png' }
             ]
         })
     ],    

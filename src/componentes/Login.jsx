@@ -10,7 +10,8 @@ class Login extends React.Component {
       tipousuario: '',
       usuario: '',
       password: '',
-      loading: false
+      loading: false,
+      redirectError: false
     };
   }
 
@@ -32,10 +33,9 @@ class Login extends React.Component {
   //Fin limpiar Formulario
 
   // Validar credenciales con tu servlet
-  validar = () => {
+   validar = () => {
     const { usuario, password } = this.state;
     
-    // Validar campos vacíos
     if (!usuario.trim() || !password.trim()) {
       Swal.fire({
         icon: 'warning',
@@ -70,17 +70,24 @@ class Login extends React.Component {
             });
           });
         } else {
-          Swal.fire({
-            icon: 'error',
-            title: 'ACCESO DENEGADO',
-            text: 'Usuario o contraseña incorrectos',
-            confirmButtonText: 'Intentar nuevamente',
-            confirmButtonColor: '#d33',
-            background: '#f8d7da',
-            color: '#721c24'
-          });
-          this.limpiarFormulario();
-        }
+           Swal.fire({
+          icon: 'error',
+          title: 'ACCESO DENEGADO',
+          text: 'Usuario o contraseña incorrectos',
+          confirmButtonText: 'Entendido',
+          confirmButtonColor: '#d33',
+          background: '#f8d7da',
+          color: '#721c24'
+        }).then((result) => {
+          if (result.isConfirmed || result.dismiss === Swal.DismissReason.timer) {
+            // Aqui se redirige a la pagina de error
+            this.setState({ redirectError: true });
+          }
+        });
+        
+        // También limpiar formulario
+        this.limpiarFormulario();
+      }
       })
       .catch(error => {
         this.setState({ loading: false });
@@ -93,7 +100,7 @@ class Login extends React.Component {
         });
         this.limpiarFormulario();
       });
-  }
+  } // Fin Validar
 
   // Manejar tecla Enter
   handleKeyPress = (e) => {
@@ -102,9 +109,14 @@ class Login extends React.Component {
     }
   }
 
+ 
+
   render() {
     const { condition, tipousuario, usuario, password, loading } = this.state;
 
+      if (this.state.redirectError) {
+        return <Navigate to="/errorlogin" />;
+      }
     // Redirigir si es administrador
     if (condition && tipousuario === "administrador") {
       return <Navigate to='/administrator' />;

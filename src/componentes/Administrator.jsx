@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Container, Table} from "react-bootstrap";
+import { Button, Container, Table, Alert } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
 import axios from "axios";
@@ -17,8 +17,20 @@ class Administrator extends React.Component
     render() {
         const {showAlert, alertText } = this.state;        
         return (
-            <Container className="MarginContainer" >
-                <h1 className="AlignCenter" > CREAR, ALTAS, BAJAS Y CAMBIOS </h1>
+            <Container 
+            fluid 
+            className="MarginContainer" 
+            style={{
+            minHeight: '100vh',
+            backgroundImage: 'url("acierto.png")', // ← IMAGEN DE ÉXITO
+            backgroundSize: '300px 300px',
+            backgroundPosition: 'center',
+             backgroundRepeat: 'no-repeat',
+            backgroundAttachment: 'fixed'
+        }}
+            >
+                <h1 className="AlignCenter" > Welcome: admin </h1>
+                <h2 className="AlignCenter" > CREAR, ALTAS, BAJAS Y CAMBIOS </h2>
                 <hr style={{ width: "80%" }} />
                 {
                     showAlert ?
@@ -28,12 +40,12 @@ class Administrator extends React.Component
                         : null
                 }                
                 <Button variant="info" style={{ margin: "12px" }}>
-                    <Link to="/formulario" className="CustomLink">NUEVA PREGUNTA</Link>
+                    <Link to="/formulario" className="CustomLink">Crear Nuevo Ejercicio</Link>
                 </Button>
                 <Table striped bordered >
                     <thead>
                         <tr>
-                            <th>Pregunta</th>
+                            <th>Usuario</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
